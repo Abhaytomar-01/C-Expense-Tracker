@@ -12,3 +12,11 @@
 # Binary expense data (future)
 *.dat
 *.bin
+# Compiled executable
+expense_tracker
+
+# macOS debug symbols
+*.dSYM/
+
+# Object files
+*.o
