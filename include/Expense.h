@@ -1,0 +1,20 @@
+
+#ifndef EXPENSE_H
+#define EXPENSE_H
+
+struct Expense
+
+{
+    
+    int id;
+    long long amount;
+    char category [30] ;
+    char date [11];
+    char description[100];
+};
+
+void addExpense(struct Expense *e, int *count);
+
+
+
+#endif
