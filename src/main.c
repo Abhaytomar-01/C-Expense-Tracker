@@ -12,26 +12,35 @@ int main()
     
     do {
         printf("\n 1. Add Expense:\n");
-        printf("\n 2.View All Expenses:\n");
-        printf("\n 3.Exit\n");
+        printf("\n 2. Search Expense by ID:\n");
+        printf("\n 3. Exit\n");
 
-        while(1){
-            printf("Enter the input please:\n");
-            scanf("%d", &choice);
-            if (choice>3||choice <1){
-                printf("invalid try again ");
-            }
-            else{
-                
-                break;
-            }}
+    while (1)
+{
+    printf("\n  -- Enter your choice:--\n");
+    if (scanf("%d", &choice) != 1)
+    {
+        printf("\nInvalid input! Enter a number.\n");
+
+        while (getchar() != '\n');
+
+        continue;
+    }
+
+    if (choice >= 1 && choice <= 3)
+    {
+        break;
+    }
+
+    printf("Invalid choice! Enter 1, 2, or 3.\n");
+}
         switch (choice){
     case 1:
         addExpense(expenses, &count);
         break;
 
     case 2:
-        printf("Viewing expenses");
+        searchExpenseByID(expenses,count);
         break;
 
     case 3:

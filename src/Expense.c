@@ -54,3 +54,49 @@ void addExpense(struct Expense *e, int *count)
 
     printf("\nExpense added successfully!\n");
 }
+void searchExpenseByID(struct Expense *e, int count){
+    if (count == 0)
+{
+    printf("No expenses available!\n");
+    return;
+}
+    printf("\nWhich expense do you want to check\n");
+    int ID_NUMBER ;
+     int flag=0;
+
+    printf("\nEnter the ID NUMBER PLEASE:\n");
+    if (scanf("%d", &ID_NUMBER) != 1)
+{
+    printf("\nInvalid input!\n");
+    return;
+}
+            
+            for(int i=0; i<count;i++){
+              if(ID_NUMBER==e[i].id){
+                printf("\n--- Expense Details ---\n");
+           printf("ID: %d\n", e[i].id);
+           printf("Amount: %lld paise\n", e[i].amount);
+           printf("Date: %s\n", e[i].date);
+           printf("Category: %s\n", e[i].category);
+           printf("Description: %s\n", e[i].description);
+                  flag=1;
+                break;}
+                
+               
+            }
+            if(flag==0){
+                printf("\nthe Id_number not found\n ");
+                
+
+              }
+              else{
+                printf("\n Expense found successfully\n");
+            }
+            
+        }
+
+           
+           
+           
+
+
