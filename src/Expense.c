@@ -112,8 +112,24 @@ void View_expense(struct Expense *e, int count){
     printf("\n");
     
    }
+}
+  void calculateTotalExpenses(struct Expense *e, int count){
+    long long  sum =0 ;
+    if (count==0){
+        printf("NO Expense Found");
+        printf("The Sum is %lld:", sum );
+        return ;
+    }
+
+for (int i=0;i<count; i++){
+    sum = sum +e[i].amount;
+    
+}
+printf("\nThe total amount spend on the expense is: %lld\n", sum);
 
 }
+    
+
 
 
            

@@ -16,6 +16,7 @@ struct Expense
 void addExpense(struct Expense *e, int *count);
 void searchExpenseByID(struct Expense *e, int count);
 void View_expense(struct Expense *e, int count);
+void calculateTotalExpenses(struct Expense *e, int count);
 
 
 #endif
