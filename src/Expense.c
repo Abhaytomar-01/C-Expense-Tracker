@@ -10,16 +10,24 @@ void addExpense(struct Expense *e, int *count)
         printf("Expense limit reached!\n");
         return;
     }
-
+    
     printf("\n--- Add New Expense ---\n");
-
+    
     printf("Enter ID: ");
-    if (scanf("%d", &e[*count].id) != 1)
-    {
-        printf("Invalid ID!\n");
-        return;
-    }
+    if (scanf("%d", &e[*count].id) != 1 || e[*count].id <= 0)
+{
+    printf("Invalid ID!\n");
+    return;
+}
 
+    for (int i=0; i<*count;i++){
+        if(e[*count].id==e [i].id){
+            printf("\nThe ID Name is already exist\n");
+        
+            return;
+        }
+    }
+    
     printf("Enter amount in paise: ");
     if (scanf("%lld", &e[*count].amount) != 1 ||
         e[*count].amount < 0)
