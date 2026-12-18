@@ -100,12 +100,14 @@ void View_expense(struct Expense *e, int count){
     printf("\n--ALL THE EXPENSES--");
     if (count==0){
         printf("NO Expense found ");
+        return ;
     }
    for (int i=0; i<count; i++){
     printf("\nID:%d\n" , e[i].id);
     printf("Amound:%lld\n" , e[i].amount);
     printf("Category:%s\n" , e[i].category);
     printf("Description:%s\n" , e[i].description);
+    printf("Date:%s\n" , e[i].date);
     printf("\n");
     printf("\n");
     

@@ -57,7 +57,7 @@ int main()
 }
     }
 
-    while (choice!=3);
+    while (choice!=4);
     
 
     printf("\nTotal expenses stored: %d\n", count);
