@@ -136,6 +136,57 @@ for (int i=0;i<count; i++){
 printf("\nThe total amount spend on the expense is: %lld\n", sum);
 
 }
+
+
+
+void saveExpenses(struct Expense *e, int count){
+
+FILE *ptr;
+ptr = fopen("data/expenses.bin" , "wb") ;
+if (ptr == NULL)
+{
+    printf("Error opening file!\n");
+    return;
+}
+fwrite(&count, sizeof(count), 1, ptr);
+fwrite(e, sizeof(struct Expense), count, ptr);
+fclose(ptr);
+}
+
+int loadExpenses(struct Expense *e)
+{
+    FILE *ptr;
+    int count = 0;
+
+    ptr = fopen("data/expenses.bin", "rb");
+
+    if (ptr == NULL)
+    {
+        return 0;
+    }
+
+    if (fread(&count, sizeof(count), 1, ptr) != 1)
+    {
+        fclose(ptr);
+        return 0;
+    }
+
+    if (count < 0 || count > 100)
+    {
+        fclose(ptr);
+        return 0;
+    }
+
+    if (fread(e, sizeof(struct Expense), count, ptr) != count)
+    {
+        fclose(ptr);
+        return 0;
+    }
+
+    fclose(ptr);
+
+    return count;
+}
     
 
 

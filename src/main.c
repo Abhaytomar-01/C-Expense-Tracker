@@ -6,8 +6,7 @@
 int main()
 {
     struct Expense expenses[100];
-    int count = 0;
-
+    int count = loadExpenses(expenses);
     int choice;
     
     do {
@@ -39,6 +38,7 @@ int main()
         switch (choice){
     case 1:
         addExpense(expenses, &count);
+        saveExpenses(expenses, count);
         break;
 
     case 2:
