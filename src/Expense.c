@@ -156,7 +156,7 @@ if (fwrite(&count, sizeof(count), 1, ptr) != 1)
     return ;
 }
 
-if (fwrite(e, sizeof(struct Expense), count, ptr) != count)
+if (fwrite(e, sizeof(struct Expense), (size_t)count, ptr) != (size_t)count)
 {
     printf("Error writing expenses!\n");
     fclose(ptr);

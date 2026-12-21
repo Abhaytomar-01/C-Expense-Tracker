@@ -1,22 +1,16 @@
-# Compiled C files
+# Compiled binaries and object files
 *.o
 *.out
 *.exe
+expense_tracker
 
-# macOS files
+# Application data
+*.bin
+*.dat
+
+# macOS
 .DS_Store
+*.dSYM/
 
 # VS Code
 .vscode/
-
-# Binary expense data (future)
-*.dat
-*.bin
-# Compiled executable
-expense_tracker
-
-# macOS debug symbols
-*.dSYM/
-
-# Object files
-*.o

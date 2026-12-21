@@ -1,46 +1,77 @@
 # C Expense Tracker
 
-A command-line expense management application built using C.
+A command-line expense tracking application built using C. This project was developed to practise core C programming concepts, including structures, pointers, functions, arrays, and binary file handling.
 
-## About the Project
+## Features
 
-C Expense Tracker is a personal finance management project designed to help users record, organize, and analyze their daily expenses.
+- Add new expenses.
+- Prevent duplicate expense IDs.
+- Search expenses by ID.
+- View all recorded expenses.
+- Calculate total expenses.
+- Save expense records to a binary file.
+- Load previously saved records when the program starts.
+- Validate basic user input.
 
-The project is being developed from scratch to strengthen C programming fundamentals and demonstrate practical software development skills.
+## Technologies Used
 
-## Planned Features
-
-- Add expenses
-- View all expenses
-- Calculate total expenses
-- Categorize expenses
-- Search and manage expense records
-- Generate monthly expense reports
-- Store records using binary file handling
-
-## Technologies
-
-- C Programming Language
+- C
 - Git
 - GitHub
 - Visual Studio Code
 
-## Project Structure-
+## Project Structure
 
 ```text
 C-Expense-Tracker/
-├── src/
-├── include/
 ├── data/
-├── tests/
+│   └── .gitkeep
 ├── docs/
+│   └── .gitkeep
+├── include/
+│   └── Expense.h
+├── src/
+│   ├── Expense.c
+│   └── main.c
+├── tests/
+│   └── .gitkeep
 ├── .gitignore
 └── README.md
 ```
 
-## Development Status
+## How to Compile and Run
 
-Currently in Phase 1: Foundation.
+Make sure you have GCC installed.
+
+From the project root directory, run:
+
+```bash
+gcc -Wall -Wextra -std=c11 -Iinclude src/main.c src/Expense.c -o expense_tracker
+```
+
+Run the program:
+
+```bash
+./expense_tracker
+```
+
+## Data Storage
+
+- Expense records are stored in `data/expenses.bin`.
+- Binary file handling is implemented using `fwrite()` and `fread()`.
+- Records are loaded automatically when the application starts.
+- The application supports a maximum of 100 expenses.
+- Amounts are stored in paise using `long long`.
+
+## Concepts Practised
+
+- Structures
+- Arrays and pointers
+- Functions and modular programming
+- Input validation
+- File handling
+- Binary read and write operations
+- Git and GitHub version control
 
 ## Author
 
