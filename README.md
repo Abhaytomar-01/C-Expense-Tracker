@@ -25,7 +25,7 @@ The project is being developed from scratch to strengthen C programming fundamen
 - GitHub
 - Visual Studio Code
 
-## Project Structure
+## Project Structure-
 
 ```text
 C-Expense-Tracker/

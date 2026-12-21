@@ -152,21 +152,25 @@ if (ptr == NULL)
 if (fwrite(&count, sizeof(count), 1, ptr) != 1)
 {
     printf("Error writing count!\n");
+    fclose(ptr);
     return ;
 }
 
 if (fwrite(e, sizeof(struct Expense), count, ptr) != count)
 {
     printf("Error writing expenses!\n");
+    fclose(ptr);
     return ;
 }
 if (fclose(ptr) != 0)
 {
     printf("Error closing file!\n");
+   
     return;
 }
 
 printf("File saved successfully!\n");
+return ;
 }
 
 
@@ -195,8 +199,25 @@ int loadExpenses(struct Expense *e)
         return 0;
     }
 
-    if (fread(e, sizeof(struct Expense), count, ptr) != count)
+    if (fread(e, sizeof(struct Expense), (size_t)count, ptr) != (size_t)count)
     {
+        fclose(ptr);
+        return 0;
+    }
+
+
+    int ch = fgetc(ptr);
+
+    if (ferror(ptr))
+    {
+        printf("File reading error!\n");
+        fclose(ptr);
+        return 0;
+    }
+
+    if (ch != EOF)
+    {
+        printf("Unexpected extra data found!\n");
         fclose(ptr);
         return 0;
     }
@@ -205,6 +226,8 @@ int loadExpenses(struct Expense *e)
 
     return count;
 }
+
+
     
 
 
