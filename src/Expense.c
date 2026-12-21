@@ -148,10 +148,28 @@ if (ptr == NULL)
     printf("Error opening file!\n");
     return;
 }
-fwrite(&count, sizeof(count), 1, ptr);
-fwrite(e, sizeof(struct Expense), count, ptr);
-fclose(ptr);
+
+if (fwrite(&count, sizeof(count), 1, ptr) != 1)
+{
+    printf("Error writing count!\n");
+    return ;
 }
+
+if (fwrite(e, sizeof(struct Expense), count, ptr) != count)
+{
+    printf("Error writing expenses!\n");
+    return ;
+}
+if (fclose(ptr) != 0)
+{
+    printf("Error closing file!\n");
+    return;
+}
+
+printf("File saved successfully!\n");
+}
+
+
 
 int loadExpenses(struct Expense *e)
 {
